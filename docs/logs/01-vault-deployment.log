@@ -1,0 +1,51 @@
+Mash-Hood Hamid@DESKTOP-1HGK180 MINGW64 /d/Elevate labs/TASKS/Task 3 14-12-2026/IaC Docker (feature/vault-secret-management)
+$ docker compose -f vault/compose.yaml config --quiet
+
+docker compose -f vault/compose.yaml up -d
+
+docker compose -f vault/compose.yaml ps
+
+docker logs terraform-docker-vault --tail 30
+[+] Running 1/1
+ ✔ Container terraform-docker-vault  Started                                                                                                                                                                 1.1s
+NAME                     IMAGE                    COMMAND                  SERVICE   CREATED         STATUS        PORTS
+terraform-docker-vault   hashicorp/vault:1.21.2   "docker-entrypoint.s…"   vault     2 seconds ago   Up 1 second   127.0.0.1:8200->8200/tcp
+==> Vault server configuration:
+
+Administrative Namespace:
+             Api Address: https://localhost:8200
+                     Cgo: disabled
+         Cluster Address: https://vault:8201
+   Environment Variables: HOME, HOSTNAME, NAME, PATH, PWD, SHLVL, SKIP_CHOWN, SKIP_SETCAP, VAULT_ADDR, VAULT_CACERT
+              Go Version: go1.25.5
+              Listener 1: tcp (addr: "0.0.0.0:8200", cluster address: "0.0.0.0:8201", disable_request_limiter: "false", max_json_array_element_count: "10000", max_json_depth: "300", max_json_object_entry_count: "10000", max_json_string_value_length: "1048576", max_request_duration: "1m30s", max_request_size: "33554432", tls: "enabled")
+               Log Level:
+                   Mlock: supported: true, enabled: false
+           Recovery Mode: false
+                 Storage: raft (HA available)
+                 Version: Vault v1.21.2, built 2026-01-06T08:33:05Z
+             Version Sha: 781ba452d731fe2d59ccbc1b37ca7c5a18edb998
+
+==> Vault server started! Log data will stream in below:
+
+2026-12-14T15:02:08.160Z [INFO]  proxy environment: http_proxy="" https_proxy="" no_proxy=""
+2026-12-14T15:02:08.190Z [INFO]  incrementing seal generation: generation=1
+2026-12-14T15:02:08.192Z [INFO]  core: Initializing version history cache for core
+2026-12-14T15:02:08.192Z [INFO]  events: Starting event system
+
+Mash-Hood Hamid@DESKTOP-1HGK180 MINGW64 /d/Elevate labs/TASKS/Task 3 14-12-2026/IaC Docker (feature/vault-secret-management)
+$ docker exec terraform-docker-vault vault status
+Key                     Value
+---                     -----
+Seal Type               shamir
+Initialized             false
+Sealed                  true
+Total Shares            0
+Threshold               0
+Unseal Progress         0/0
+Unseal Nonce            n/a
+Version                 1.21.2
+Build Date              2026-01-06T08:33:05Z
+Storage Type            raft
+Removed From Cluster    false
+HA Enabled              true

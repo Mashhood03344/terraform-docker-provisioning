@@ -1,0 +1,114 @@
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker> $ErrorActionPreference = "Stop"
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker>
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker> Add-Type -AssemblyName System.IO.Compression.FileSystem
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker>
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker> $artifacts = @{}
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker>
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker> $requiredFiles = @(
+>>     "./terraform/terraform.tfstate",
+>>     "./terraform/deployment.tfplan"
+>> )
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker>
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker> foreach ($file in $requiredFiles) {
+>>     if (-not (Test-Path -LiteralPath $file)) {
+>>         throw "Required artifact missing: $file"
+>>     }
+>> }
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker>
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker> Get-ChildItem ./terraform -Filter "*.tfstate*" -File |
+>>     ForEach-Object {
+>>         $artifacts[$_.Name] = [IO.File]::ReadAllText($_.FullName)
+>>     }
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker>
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker> $planPath = Resolve-Path ./terraform/deployment.tfplan
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker>
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker> $archive = [IO.Compression.ZipFile]::OpenRead($planPath.Path)
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker>
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker> try {
+>>     foreach ($entry in $archive.Entries) {
+>>         $reader = [IO.StreamReader]::new($entry.Open())
+>>
+>>         try {
+>>             $artifacts["Plan/$($entry.FullName)"] = $reader.ReadToEnd()
+>>         }
+>>         finally {
+>>             $reader.Dispose()
+>>         }
+>>     }
+>> }
+>> finally {
+>>     $archive.Dispose()
+>> }
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker>
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker> $container = docker inspect terraform-nodejs-app | Out-String
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker>
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker> if ($LASTEXITCODE -ne 0) {
+>>     throw "Docker container inspection failed"
+>> }
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker>
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker> $artifacts["Docker container configuration"] = $container
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker>
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker> $failures = 0
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker>
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker> foreach ($label in @("Docker Hub token", "Vault Secret ID")) {
+>>
+>>     $secure = Read-Host "Enter $label used during provisioning" -AsSecureString
+>>
+>>     $value = [Net.NetworkCredential]::new("", $secure).Password
+>>
+>>     if ([string]::IsNullOrWhiteSpace($value)) {
+>>         throw "$label must be provided for verification"
+>>     }
+>>
+>>     foreach ($artifact in ($artifacts.Keys | Sort-Object)) {
+>>
+>>         if ($artifacts[$artifact].Contains($value)) {
+>>             Write-Host "[FAIL] $label found in $artifact" -ForegroundColor Red
+>>             $failures++
+>>         }
+>>         else {
+>>             Write-Host "[PASS] $label absent from $artifact" -ForegroundColor Green
+>>         }
+>>     }
+>>
+>>     Remove-Variable value, secure
+>> }
+Enter Docker Hub token used during provisioning: ************************************
+[PASS] Docker Hub token absent from Docker container configuration
+[PASS] Docker Hub token absent from Plan/.terraform.lock.hcl
+[PASS] Docker Hub token absent from Plan/tfconfig/m-/main.tf
+[PASS] Docker Hub token absent from Plan/tfconfig/m-/outputs.tf
+[PASS] Docker Hub token absent from Plan/tfconfig/m-/providers.tf
+[PASS] Docker Hub token absent from Plan/tfconfig/m-/secrets.tf
+[PASS] Docker Hub token absent from Plan/tfconfig/m-/variables.tf
+[PASS] Docker Hub token absent from Plan/tfconfig/m-/versions.tf
+[PASS] Docker Hub token absent from Plan/tfconfig/modules.json
+[PASS] Docker Hub token absent from Plan/tfplan
+[PASS] Docker Hub token absent from Plan/tfstate
+[PASS] Docker Hub token absent from Plan/tfstate-prev
+[PASS] Docker Hub token absent from terraform.tfstate
+[PASS] Docker Hub token absent from terraform.tfstate.backup
+Enter Vault Secret ID used during provisioning: ************************************
+[PASS] Vault Secret ID absent from Docker container configuration
+[PASS] Vault Secret ID absent from Plan/.terraform.lock.hcl
+[PASS] Vault Secret ID absent from Plan/tfconfig/m-/main.tf
+[PASS] Vault Secret ID absent from Plan/tfconfig/m-/outputs.tf
+[PASS] Vault Secret ID absent from Plan/tfconfig/m-/providers.tf
+[PASS] Vault Secret ID absent from Plan/tfconfig/m-/secrets.tf
+[PASS] Vault Secret ID absent from Plan/tfconfig/m-/variables.tf
+[PASS] Vault Secret ID absent from Plan/tfconfig/m-/versions.tf
+[PASS] Vault Secret ID absent from Plan/tfconfig/modules.json
+[PASS] Vault Secret ID absent from Plan/tfplan
+[PASS] Vault Secret ID absent from Plan/tfstate
+[PASS] Vault Secret ID absent from Plan/tfstate-prev
+[PASS] Vault Secret ID absent from terraform.tfstate
+[PASS] Vault Secret ID absent from terraform.tfstate.backup
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker>
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker> Write-Host "`nArtifacts inspected: $($artifacts.Count)"
+
+Artifacts inspected: 14
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker> Write-Host "Credential matches: $failures"
+Credential matches: 0
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker>
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker> Remove-Variable artifacts, container
+PS D:\Elevate labs\TASKS\Task 3 14-12-2026\IaC Docker>

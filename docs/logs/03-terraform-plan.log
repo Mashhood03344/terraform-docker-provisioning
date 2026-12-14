@@ -1,0 +1,113 @@
+Mash-Hood Hamid@DESKTOP-1HGK180 MINGW64 /d/Elevate labs/TASKS/Task 3 14-12-2026/IaC Docker (feature/vault-secret-management)
+$ terraform -chdir=terraform plan
+var.vault_role_id (ephemeral)
+  AppRole identity for Terraform
+
+  Enter a value: [REDACTED-ID]
+
+var.vault_secret_id (ephemeral)
+  AppRole authentication credential
+
+  Enter a value:
+
+
+ephemeral.vault_kv_secret_v2.dockerhub: Opening...
+ephemeral.vault_kv_secret_v2.dockerhub: Opening complete after 0s
+ephemeral.vault_kv_secret_v2.dockerhub: Closing...
+ephemeral.vault_kv_secret_v2.dockerhub: Closing complete after 0s
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # docker_container.app will be created
+  + resource "docker_container" "app" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = (known after apply)
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = (known after apply)
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "terraform-nodejs-app"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = [
+          + "no-new-privileges:true",
+        ]
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck (known after apply)
+
+      + labels (known after apply)
+
+      + networks_advanced {
+          + aliases      = []
+          + name         = "terraform-nodejs-network"
+            # (3 unchanged attributes hidden)
+        }
+
+      + ports {
+          + external = 8080
+          + internal = 3000
+          + ip       = "127.0.0.1"
+          + protocol = "tcp"
+        }
+    }
+
+  # docker_image.app will be created
+  + resource "docker_image" "app" {
+      + id           = (known after apply)
+      + image_id     = (known after apply)
+      + keep_locally = false
+      + name         = "mashhood101/nodejs-demo-app@sha256:afb378493437167e0454fd3f2314c3f4df911ebe2102ec1306cfa1a273dd4a56"
+      + repo_digest  = (known after apply)
+    }
+
+  # docker_network.app will be created
+  + resource "docker_network" "app" {
+      + driver      = "bridge"
+      + id          = (known after apply)
+      + internal    = (known after apply)
+      + ipam_driver = "default"
+      + name        = "terraform-nodejs-network"
+      + options     = (known after apply)
+      + scope       = (known after apply)
+
+      + ipam_config (known after apply)
+    }
+
+Plan: 3 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + application_url = "http://127.0.0.1:8080"
+  + container_name  = "terraform-nodejs-app"
+  + image_reference = "mashhood101/nodejs-demo-app@sha256:afb378493437167e0454fd3f2314c3f4df911ebe2102ec1306cfa1a273dd4a56"
+  + network_name    = "terraform-nodejs-network"
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't guarantee to take exactly these actions if you run "terraform apply" now.

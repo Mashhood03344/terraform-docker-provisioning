@@ -1,0 +1,75 @@
+Mash-Hood Hamid@DESKTOP-1HGK180 MINGW64 /d/Elevate labs/TASKS/Task 3 14-12-2026/IaC Docker (feature/vault-secret-management)
+$ docker ps
+
+docker images --digests
+
+docker inspect terraform-nodejs-app --format '{{.Config.Image}}'
+CONTAINER ID   IMAGE                    COMMAND                  CREATED         STATUS         PORTS                      NAMES
+e63623c889ec   afb378493437             "docker-entrypoint.s…"   5 minutes ago   Up 5 minutes   127.0.0.1:8080->3000/tcp   terraform-nodejs-app
+ebd348b921ca   hashicorp/vault:1.21.2   "docker-entrypoint.s…"   2 hours ago     Up 2 hours     127.0.0.1:8200->8200/tcp   terraform-docker-vault
+REPOSITORY                    TAG            DIGEST                                                                    IMAGE ID       CREATED         SIZE
+mashhood101/nodejs-demo-app   <none>         sha256:afb378493437167e0454fd3f2314c3f4df911ebe2102ec1306cfa1a273dd4a56   afb378493437   3 days ago      249MB
+node                          24-alpine      sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4   0b019592717d   5 days ago      244MB
+floci/floci                   2.6.0          sha256:8e4febf54c41f18b68d7970e81143fea68ed5f50c54688fae0f23a122587a7b5   8e4febf54c41   2 weeks ago     459MB
+amazon/aws-cli                latest         sha256:4a1a668837d5f97ced202e03827da1bc0b48cda946be89909cd7a02023f62921   4a1a668837d5   2 weeks ago     661MB
+localstack/localstack         2026.11.0      sha256:4442ad61e208b475a95b70d5fdd0f15e2dda83c3fc33d60f85521702180b11f6   4442ad61e208   2 weeks ago     1.63GB
+hello-world                   latest         sha256:8c1bdbe92e92a6c632bd8ece95b3547a40c7607df1e44fd91f649a030a4abdd1   8c1bdbe92e92   8 months ago    20.4kB
+aquasec/trivy                 0.69.3         sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c   bcc376de8d77   9 months ago    245MB
+hashicorp/vault               1.21.2         sha256:eb0ba6836e8d4699b7a1e8ca70d8433f7b87dcd067e6d82dff237d3ed2600ea0   eb0ba6836e8d   11 months ago   704MB
+registry.k8s.io/kubectl       v1.30.14       sha256:3f2cf26d036505664c9d636d1545898f7a060f6008c21cb6982cf31fe469b0fa   3f2cf26d0365   18 months ago   77.2MB
+ghcr.io/yannh/kubeconform     v0.7.0         sha256:85dbef6b4b312b99133decc9c6fc9495e9fc5f92293d4ff3b7e1b30f5611823c   85dbef6b4b31   19 months ago   21.4MB
+rancher/k3s                   v1.32.2-k3s1   sha256:d95fbf9f7047c8ee6666931c2ab4d57304dd17c64b3b4d3a49364902fa0a85d0   d95fbf9f7047   21 months ago   306MB
+curlimages/curl               8.12.1         sha256:94e9e444bcba979c2ea12e27ae39bee4cd10bc7041a472c4727a558e213744e6   94e9e444bcba   22 months ago   41.7MB
+registry                      2              sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373   a3d8aaa63ed8   3 years ago     37.2MB
+sha256:afb378493437167e0454fd3f2314c3f4df911ebe2102ec1306cfa1a273dd4a56
+
+Mash-Hood Hamid@DESKTOP-1HGK180 MINGW64 /d/Elevate labs/TASKS/Task 3 14-12-2026/IaC Docker (feature/vault-secret-management)
+$ docker ps
+
+docker logs terraform-nodejs-app --tail 20
+
+curl -i http://127.0.0.1:8080/health
+
+curl -i http://127.0.0.1:8080/ready
+
+curl -i http://127.0.0.1:8080/api/info
+CONTAINER ID   IMAGE                    COMMAND                  CREATED         STATUS         PORTS                      NAMES
+e63623c889ec   afb378493437             "docker-entrypoint.s…"   6 minutes ago   Up 6 minutes   127.0.0.1:8080->3000/tcp   terraform-nodejs-app
+ebd348b921ca   hashicorp/vault:1.21.2   "docker-entrypoint.s…"   2 hours ago     Up 2 hours     127.0.0.1:8200->8200/tcp   terraform-docker-vault
+{"level":"info","event":"application_started","port":"3000","version":"bea22b18b932bb3f614e9f04179c58ad77c5fa21","timestamp":"2026-12-14T17:08:02.034Z"}
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Content-Length: 20
+ETag: W/"14-42nwGXkfHCFZ+m0t1l+wwUXCzf4"
+Date: Mon, 14 Dec 2026 17:14:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"healthy"}HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Content-Length: 18
+ETag: W/"12-4TtQgvFNX2eV2jVHUVwyech4XJg"
+Date: Mon, 14 Dec 2026 17:14:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"ready"}HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Content-Length: 86
+ETag: W/"56-QYYijhOKfJX9EoF0ZlKBDhNrAGI"
+Date: Mon, 14 Dec 2026 17:14:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"application":"nodejs-demo-app","version":"bea22b18b932bb3f614e9f04179c58ad77c5fa21"}
+Mash-Hood Hamid@DESKTOP-1HGK180 MINGW64 /d/Elevate labs/TASKS/Task 3 14-12-2026/IaC Docker (feature/vault-secret-management)
+$ terraform -chdir=terraform state list
+
+terraform -chdir=terraform output
+docker_container.app
+docker_image.app
+docker_network.app
+application_url = "http://127.0.0.1:8080"
+container_name = "terraform-nodejs-app"
+image_reference = "mashhood101/nodejs-demo-app@sha256:afb378493437167e0454fd3f2314c3f4df911ebe2102ec1306cfa1a273dd4a56"
+network_name = "terraform-nodejs-network"

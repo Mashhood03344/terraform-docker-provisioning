@@ -1,0 +1,26 @@
+# Terraform local artifacts
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
+
+# Vault sensitive artifacts
+vault/tls/
+vault/data/
+vault/bootstrap/
+.vault-token
+
+# Credentials and environment files
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Local execution artifacts
+*.log
+!docs/logs/*.log
