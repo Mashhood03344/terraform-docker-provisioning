@@ -1,0 +1,43 @@
+name: terraform-docker-vault
+
+services:
+  vault:
+    image: hashicorp/vault:1.21.2
+    container_name: terraform-docker-vault
+
+    command:
+      - server
+
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8200:8200"
+
+
+    environment:
+      VAULT_ADDR: https://localhost:8200
+      VAULT_CACERT: /vault/tls/ca.crt
+      SKIP_CHOWN: "true"
+      SKIP_SETCAP: "true"
+
+    volumes:
+      - ./config:/vault/config:ro
+      - ./tls/vault.crt:/vault/tls/vault.crt:ro
+      - ./tls/vault.key:/vault/tls/vault.key:ro
+      - ./tls/ca.crt:/vault/tls/ca.crt:ro
+      - vault-data:/vault/data
+
+    security_opt:
+      - no-new-privileges:true
+
+    networks:
+      - vault-network
+
+volumes:
+  vault-data:
+    name: terraform-docker-vault-data
+
+networks:
+  vault-network:
+    name: terraform-docker-vault-network
+    driver: bridge

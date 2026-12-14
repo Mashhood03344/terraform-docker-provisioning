@@ -1,0 +1,24 @@
+Mash-Hood Hamid@DESKTOP-1HGK180 MINGW64 /d/Elevate labs/TASKS/Task 3 14-12-2026/IaC Docker (feature/vault-secret-management)
+$ terraform -chdir=terraform plan
+var.vault_role_id (ephemeral)
+  AppRole identity for Terraform
+
+  Enter a value: [REDACTED-ID]
+
+var.vault_secret_id (ephemeral)
+  AppRole authentication credential
+
+  Enter a value:
+
+
+ephemeral.vault_kv_secret_v2.dockerhub: Opening...
+ephemeral.vault_kv_secret_v2.dockerhub: Opening complete after 0s
+docker_image.app: Refreshing state... [id=sha256:afb378493437167e0454fd3f2314c3f4df911ebe2102ec1306cfa1a273dd4a56mashhood101/nodejs-demo-app@sha256:afb378493437167e0454fd3f2314c3f4df911ebe2102ec1306cfa1a273dd4a56]
+docker_network.app: Refreshing state... [id=baa310784f0dee300a6b12841db1774308fe49b82683520fad822bb65921f42d]
+docker_container.app: Refreshing state... [id=e63623c889eced6610eaa614174e3503e7493f6d70aea2e7da12da391a78e3cb]
+ephemeral.vault_kv_secret_v2.dockerhub: Closing...
+ephemeral.vault_kv_secret_v2.dockerhub: Closing complete after 0s
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration and found no differences, so no changes are needed.
